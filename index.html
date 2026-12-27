@@ -598,7 +598,12 @@ $('arq').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)re
  try{localStorage.setItem(LS,JSON.stringify(d.estado));localStorage.setItem('m27perfil',JSON.stringify(p))}catch(_){toast('Não há espaço para guardar os dados.');return}
  location.reload()};
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-if(PF){$('sP').innerHTML=(PF.produtos||[]).concat('Outro').map(x=>`<option>${esc(x)}</option>`).join('');if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();verCopia();ir();render();liga()}
+const LISTA={filmes:[['tt27503384','Dias Perfeitos','2023'],['tt1772925','O Sushi dos Sonhos de Jiro','2011'],['tt1210166','O Homem que Mudou o Jogo','2011'],['tt6700846','AlphaGo','2017'],['tt4846340','Estrelas Além do Tempo','2016'],['tt4276820','Fome de Poder','2016'],['tt0050083','Doze Homens e uma Sentença','1957'],['tt7671064','A Maratona de Brittany','2019']],
+series:[['tt14452776','O Urso','2022'],['tt11564258','Som na Faixa','2022'],['tt2575988','Silicon Valley','2014'],['tt8005374','Explicando','2018'],['tt6150576','Midnight Diner: Tokyo Stories','2016']]};
+function incluiLista(){if((S.listas||[]).includes('2026-12'))return;let n=0;
+ for(const l in LISTA)for(const[k,t,a]of LISTA[l]){if(Object.values(S[l]).some(y=>y.k===k||y.t.toLowerCase()===t.toLowerCase()))continue;const c='https://images.metahub.space/poster/medium/'+k+'/img';S[l]['l-'+k]={t,a,s:EST[l].st[0],c,k};guardaCapa(c);n++}
+ S.listas=(S.listas||[]).concat('2026-12');if(saveLocal()&&n)toast(n+' filmes e séries novos em Registros.')}
+if(PF){incluiLista();$('sP').innerHTML=(PF.produtos||[]).concat('Outro').map(x=>`<option>${esc(x)}</option>`).join('');if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();verCopia();ir();render();liga()}
 else{$('bv').hidden=false;const ios=/iPhone|iPad/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
  if(ios&&!navigator.standalone){$('bvT').textContent='Antes de abrir seus dados, instale o aplicativo: no Safari, toque em Compartilhar e depois em Adicionar à Tela de Início.';$('bv').querySelector('button').hidden=true;$('bvI').textContent='Depois abra o Metas 2027 pelo ícone novo.'}}
 }
